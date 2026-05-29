@@ -1,9 +1,9 @@
 function stateNext = simulate_vehicle(state, control, params)
-    Ts = params.sim.Ts;
+    dt = params.sim.dt;
     L = params.vehicle.L;
 
     accelalongeration = min(max(control(1), params.mpc.aMin), params.mpc.aMax);
-    steeringRateCommand = min(max(control(2), params.mpc.deltaRateMin), params.mpc.deltaRateMax);
+    steeringRateCommand = min(max(control(2), params.mpc.minSteeringRate), params.mpc.maxSteeringRate);
 
     posX = state(1);
     posY = state(2);
@@ -12,14 +12,14 @@ function stateNext = simulate_vehicle(state, control, params)
     steeringAngle = state(5);
 
     % Forward Euler integration of nonlinear kinematic bicycle model.
-    posX = posX + Ts * velocity * cos(heading);
-    posY = posY + Ts * velocity * sin(heading);
-    heading = heading + Ts * velocity / L * tan(steeringAngle);
-    velocity = velocity + Ts * accelalongeration;
-    steeringAngle = steeringAngle + Ts * steeringRateCommand;
+    posX = posX + dt * velocity * cos(heading);
+    posY = posY + dt * velocity * sin(heading);
+    heading = heading + dt * velocity / L * tan(steeringAngle);
+    velocity = velocity + dt * accelalongeration;
+    steeringAngle = steeringAngle + dt * steeringRateCommand;
 
     velocity = min(max(velocity, params.vehicle.vMin), params.vehicle.vMax);
-    steeringAngle = min(max(steeringAngle, params.vehicle.deltaMin), params.vehicle.deltaMax);
+    steeringAngle = min(max(steeringAngle, params.vehicle.minSteeringAngle), params.vehicle.maxSteeringAngle);
     heading = wrap_angle_pi(heading);
 
     stateNext = [posX; posY; heading; velocity; steeringAngle];

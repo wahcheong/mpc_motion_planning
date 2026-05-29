@@ -1,4 +1,4 @@
-function [closestIdx, initialError] = get_horizon_reference(state, ref, N, Ts, dxRef)
+function [closestIdx, initialError] = get_horizon_reference(state, ref, N, dt, dxRef)
     x = state(1);
     y = state(2);
     heading = state(3);
@@ -32,6 +32,6 @@ function [closestIdx, initialError] = get_horizon_reference(state, ref, N, Ts, d
 
     % Shift forward to avoid "looking behind" when moving.
     % Convert forward distance into reference indices using dxRef.
-    lookAhead = max(0, round(velocity * Ts * (N / 5) / dxRef));
+    lookAhead = max(0, round(velocity * dt * (N / 5) / dxRef));
     closestIdx = min(numel(ref), closestIdx + lookAhead);
 end

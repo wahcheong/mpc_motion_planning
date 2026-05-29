@@ -1,14 +1,14 @@
 function params = create_scenario()
     % Simulation parameters
-    params.sim.Ts = 0.05; % sampling period [s]
-    params.sim.Tf = 20.0; % total simulation duration [s]
+    params.sim.dt = 0.05; % simulation time step [s]
+    params.sim.simDuration = 20.0; % total simulation duration [s]
 
     % Vehicle parameters
     params.vehicle.L = 2.8; % vehicle wheelbase [m]
     params.vehicle.vMin = 0.0; % minimum vehicle speed [m/s]
     params.vehicle.vMax = 35.0; % maximum vehicle speed [m/s]
-    params.vehicle.deltaMin = deg2rad(-30); % minimum steering angle [rad]
-    params.vehicle.deltaMax = deg2rad(30); % maximum steering angle [rad]
+    params.vehicle.minSteeringAngle = deg2rad(-30); % minimum steering angle [rad]
+    params.vehicle.maxSteeringAngle = deg2rad(30); % maximum steering angle [rad]
     params.vehicle.x0 = [0; 0; 0; 10; 0]; % initial state [x; y; psi; v; delta]
 
     % Scenario / reference path generation parameters
@@ -32,7 +32,7 @@ function params = create_scenario()
     % Control limits for the MPC problem
     params.mpc.aMin = -4.0; % minimum longitudinal acceleration [m/s^2]
     params.mpc.aMax = 2.5; % maximum longitudinal acceleration [m/s^2]
-    params.mpc.deltaRateMin = deg2rad(-35); % minimum steering rate [rad/s]
-    params.mpc.deltaRateMax = deg2rad(35); % maximum steering rate [rad/s]
+    params.mpc.minSteeringRate = deg2rad(-35); % minimum steering rate [rad/s]
+    params.mpc.maxSteeringRate = deg2rad(35); % maximum steering rate [rad/s]
     params.mpc.regularization = 1e-6; % Hessian regularization for numerical stability
 end

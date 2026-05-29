@@ -53,7 +53,7 @@ Linearize error-state dynamics around each local reference point:
   - `a`
   - `delta_rate`
 
-Discretize with sample time `Ts` to obtain:
+Discretize with time step `dt` to obtain:
 `e_{k+1} = A_k e_k + B_k u_k + g_k`
 
 ### 3.2 Cost function

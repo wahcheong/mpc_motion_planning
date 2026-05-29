@@ -23,7 +23,7 @@ params = create_scenario();
 ref = build_reference_path(params);
 
 % Compute number of simulation steps
-Nsim = floor(params.sim.Tf / params.sim.Ts);
+Nsim = floor(params.sim.simDuration / params.sim.dt);
 
 % Initialize vehicle state and previous control input
 vehicleState = params.vehicle.x0(:); % [x; y; psi; v; delta]
@@ -41,7 +41,7 @@ log.state(:, 1) = vehicleState; % Set initial state
 % Main simulation loop
 for k = 1:Nsim
     % Step 1: Find closest reference point and compute current errors
-    [closestIdx, initialError] = get_horizon_reference(vehicleState, ref, params.mpc.N, params.sim.Ts, params.scenario.dxRef);
+    [closestIdx, initialError] = get_horizon_reference(vehicleState, ref, params.mpc.N, params.sim.dt, params.scenario.dxRef);
 
     % Step 2: Extract prediction horizon from reference path
     % Ensure horizon has N+1 points for state predictions (including current state)

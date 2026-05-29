@@ -64,8 +64,8 @@ function [u0, info] = solve_mpc(initialError, prevControl, A_sequence, B_sequenc
     H = (H + H') / 2;
 
     % 仅对控制输入做约束，不对状态做显式约束
-    lowerBounds = repmat([params.mpc.aMin; params.mpc.deltaRateMin], N, 1);
-    upperBounds = repmat([params.mpc.aMax; params.mpc.deltaRateMax], N, 1);
+    lowerBounds = repmat([params.mpc.aMin; params.mpc.minSteeringRate], N, 1);
+    upperBounds = repmat([params.mpc.aMax; params.mpc.maxSteeringRate], N, 1);
 
     isFallbackUsed = false;
     U = [];
@@ -97,9 +97,9 @@ function [u0, info] = solve_mpc(initialError, prevControl, A_sequence, B_sequenc
     % 这是一种启发式修正，用于使当前转向率更符合第一步参考曲率
     refVelocity0 = max(horizon(1).v, 0.1);
     refSteeringAngle = atan(params.vehicle.L * horizon(1).kappa);
-    steeringRateBias = (refSteeringAngle - initialError(4)) / max(params.sim.Ts, 1e-3);
+    steeringRateBias = (refSteeringAngle - initialError(4)) / max(params.sim.dt, 1e-3);
     u0(2) = 0.85 * u0(2) + 0.15 * steeringRateBias;
-    u0(2) = min(max(u0(2), params.mpc.deltaRateMin), params.mpc.deltaRateMax);
+    u0(2) = min(max(u0(2), params.mpc.minSteeringRate), params.mpc.maxSteeringRate);
 
     % 记录 MPC 二次规划的目标值和退化求解标志
     info.qpCost = 0.5 * U' * H * U + f' * U;

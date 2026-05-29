@@ -1,6 +1,6 @@
 function visualize_results(log, ref, params)
-    Ts = params.sim.Ts;
-    timeState = 0:Ts:params.sim.Tf;
+    dt = params.sim.dt;
+    timeState = 0:dt:params.sim.simDuration;
     timeInput = timeState(1:end - 1);
 
     refX = reshape([ref(1:numel(ref)).x], [], 1);
