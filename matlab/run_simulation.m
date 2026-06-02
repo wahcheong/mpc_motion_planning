@@ -20,7 +20,8 @@ close all;
 
 % Initialize parameters and generate reference path
 params = create_scenario();
-ref = build_reference_path(params);
+% Structure array for reference path with fields: x, y, psi, kappa, v
+reference_path = build_reference_path(params);
 
 % Compute number of simulation steps
 Nsim = floor(params.sim.simDuration / params.sim.dt);
@@ -41,12 +42,12 @@ log.state(:, 1) = vehicleState; % Set initial state
 % Main simulation loop
 for k = 1:Nsim
     % Step 1: Find closest reference point and compute current errors
-    [closestIdx, initialError] = get_horizon_reference(vehicleState, ref, params.mpc.N, params.sim.dt, params.scenario.dxRef);
+    [closestIdx, initialError] = get_horizon_reference(vehicleState, reference_path, params.mpc.N, params.sim.dt, params.scenario.dxRef);
 
     % Step 2: Extract prediction horizon from reference path
     % Ensure horizon has N+1 points for state predictions (including current state)
     % If the horizon extends beyond the reference path, repeat the last point.
-    horizon = ref(closestIdx:min(closestIdx + params.mpc.N, numel(ref)));
+    horizon = reference_path(closestIdx:min(closestIdx + params.mpc.N, numel(reference_path)));
 
     if numel(horizon) < params.mpc.N + 1
         horizon(end + 1:params.mpc.N + 1) = horizon(end);
@@ -74,4 +75,4 @@ for k = 1:Nsim
 end
 
 % Visualize simulation results
-visualize_results(log, ref, params);
+visualize_results(log, reference_path, params);

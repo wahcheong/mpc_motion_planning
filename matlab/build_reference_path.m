@@ -1,4 +1,4 @@
-function ref = build_reference_path(params)
+function reference_path = build_reference_path(params)
     x = (0:params.scenario.dxRef:params.scenario.xEnd)';
     y = 0.5 * params.scenario.laneWidth * (1 + tanh(params.scenario.shiftSharpness * (x - params.scenario.xShiftCenter)));
 
@@ -15,11 +15,11 @@ function ref = build_reference_path(params)
     numPoints = numel(x);
 
     for idx = 1:numPoints
-        ref(idx).x = x(idx);
-        ref(idx).y = y(idx);
-        ref(idx).psi = heading(idx);
-        ref(idx).kappa = curvature(idx);
-        ref(idx).v = refVelocity(idx);
+        reference_path(idx).x = x(idx);
+        reference_path(idx).y = y(idx);
+        reference_path(idx).psi = heading(idx);
+        reference_path(idx).kappa = curvature(idx);
+        reference_path(idx).v = refVelocity(idx);
     end
 
 end

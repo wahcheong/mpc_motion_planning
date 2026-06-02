@@ -1,15 +1,15 @@
-function [closestIdx, initialError] = get_horizon_reference(state, ref, N, dt, dxRef)
+function [closestIdx, initialError] = get_horizon_reference(state, reference_path, N, dt, dxRef)
     x = state(1);
     y = state(2);
     heading = state(3);
     velocity = state(4);
     steeringAngle = state(5);
 
-    refX = reshape([ref(1:numel(ref)).x], [], 1);
-    refY = reshape([ref(1:numel(ref)).y], [], 1);
+    refX = reshape([reference_path(1:numel(reference_path)).x], [], 1);
+    refY = reshape([reference_path(1:numel(reference_path)).y], [], 1);
     [~, closestIdx] = min((refX - x) .^ 2 + (refY - y) .^ 2);
 
-    refPoint = ref(closestIdx);
+    refPoint = reference_path(closestIdx);
     dx = x - refPoint.x;
     dy = y - refPoint.y;
 
@@ -25,13 +25,14 @@ function [closestIdx, initialError] = get_horizon_reference(state, ref, N, dt, d
     lateralError = -sin(refPoint.psi) * dx + cos(refPoint.psi) * dy;
     headingError = wrap_angle_pi(heading - refPoint.psi);
     speedError = velocity - refPoint.v;
-    % TODO: 这里的转向误差定义为当前转向角与0的差值，是否合理？是否应该与参考路径的曲率相关？需要进一步验证。
-    steeringError = steeringAngle;
+    % steeringError = steeringAngle;
+    steeringError = steeringAngle - atan(refPoint.kappa * 2.8)
 
     initialError = [lateralError; headingError; speedError; steeringError];
 
     % Shift forward to avoid "looking behind" when moving.
     % Convert forward distance into reference indices using dxRef.
+    % TODO: really need look ahead? Maybe need a better look ahead distance
     lookAhead = max(0, round(velocity * dt * (N / 5) / dxRef));
-    closestIdx = min(numel(ref), closestIdx + lookAhead);
+    closestIdx = min(numel(reference_path), closestIdx + lookAhead);
 end

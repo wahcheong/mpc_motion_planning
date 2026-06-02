@@ -1,11 +1,11 @@
-function visualize_results(log, ref, params)
+function visualize_results(log, reference_path, params)
     dt = params.sim.dt;
     timeState = 0:dt:params.sim.simDuration;
     timeInput = timeState(1:end - 1);
 
-    refX = reshape([ref(1:numel(ref)).x], [], 1);
-    refY = reshape([ref(1:numel(ref)).y], [], 1);
-    refVelocityAll = reshape([ref(1:numel(ref)).v], [], 1);
+    refX = reshape([reference_path(1:numel(reference_path)).x], [], 1);
+    refY = reshape([reference_path(1:numel(reference_path)).y], [], 1);
+    refVelocityAll = reshape([reference_path(1:numel(reference_path)).v], [], 1);
 
     figure('Name', 'Trajectory');
     plot(refX, refY, '--', 'LineWidth', 2);
@@ -43,7 +43,7 @@ function visualize_results(log, ref, params)
 
     figure('Name', 'Speed and Steering');
     subplot(2, 1, 1);
-    refIndices = max(1, min(numel(ref), round(interp1(timeInput, log.idxRef, timeState, 'nearest', 'extrap'))));
+    refIndices = max(1, min(numel(reference_path), round(interp1(timeInput, log.idxRef, timeState, 'nearest', 'extrap'))));
     refVelocityTrace = refVelocityAll(refIndices);
     plot(timeState, log.state(4, :), 'LineWidth', 1.5);
     hold on;

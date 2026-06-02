@@ -4,11 +4,11 @@ close all;
 
 % Load parameters and generate reference path
 params = create_scenario();
-ref = build_reference_path(params);
+reference_path = build_reference_path(params);
 
 % Extract x and y coordinates
-refX = [ref.x];
-refY = [ref.y];
+refX = [reference_path.x];
+refY = [reference_path.y];
 
 % Plot the reference path
 figure('Name', 'Reference Path');
